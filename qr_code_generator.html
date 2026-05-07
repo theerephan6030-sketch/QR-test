@@ -1,0 +1,251 @@
+
+<h2 class="sr-only">เครื่องมือสร้าง QR Code — ใส่ข้อมูลและดาวน์โหลดได้ทันที</h2>
+
+<div style="max-width: 700px; margin: 0 auto; padding: 2rem 0;">
+
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <div style="display: inline-flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+      <div style="width: 36px; height: 36px; background: var(--color-text-primary); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          <path d="M14 14h1v1h-1z M16 14h1v1h-1z M14 16h1v1h-1z M16 16h3v1h-1v1h-1v1h-1v-1h-1v-1h1z M19 17v1h1v-1z M19 19h1v1h-1z"/>
+        </svg>
+      </div>
+      <span style="font-size: 22px; font-weight: 500; color: var(--color-text-primary);">QR Code Generator</span>
+    </div>
+    <p style="font-size: 14px; color: var(--color-text-secondary); margin: 0;">สร้าง QR Code ฟรี ไม่มีโฆษณา</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+    <div>
+      <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 16px;">
+        <p style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em;">ประเภท</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;" id="type-grid">
+          <button onclick="setType('url')" id="btn-url" style="padding: 8px; font-size: 13px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-text-primary); color: var(--color-background-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <i class="ti ti-link" aria-hidden="true"></i> URL
+          </button>
+          <button onclick="setType('text')" id="btn-text" style="padding: 8px; font-size: 13px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <i class="ti ti-text-size" aria-hidden="true"></i> ข้อความ
+          </button>
+          <button onclick="setType('email')" id="btn-email" style="padding: 8px; font-size: 13px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <i class="ti ti-mail" aria-hidden="true"></i> อีเมล
+          </button>
+          <button onclick="setType('wifi')" id="btn-wifi" style="padding: 8px; font-size: 13px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <i class="ti ti-wifi" aria-hidden="true"></i> WiFi
+          </button>
+          <button onclick="setType('phone')" id="btn-phone" style="padding: 8px; font-size: 13px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <i class="ti ti-phone" aria-hidden="true"></i> โทรศัพท์
+          </button>
+          <button onclick="setType('sms')" id="btn-sms" style="padding: 8px; font-size: 13px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <i class="ti ti-message" aria-hidden="true"></i> SMS
+          </button>
+        </div>
+      </div>
+
+      <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem; margin-bottom: 16px;">
+        <p style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em;">ข้อมูล</p>
+        <div id="input-area"></div>
+      </div>
+
+      <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem;">
+        <p style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.05em;">ตั้งค่า</p>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <label style="font-size: 13px; color: var(--color-text-primary);">สี QR</label>
+          <input type="color" id="fgColor" value="#000000" style="width: 36px; height: 28px; border: 0.5px solid var(--color-border-secondary); border-radius: 6px; cursor: pointer; padding: 2px;">
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <label style="font-size: 13px; color: var(--color-text-primary);">สีพื้นหลัง</label>
+          <input type="color" id="bgColor" value="#ffffff" style="width: 36px; height: 28px; border: 0.5px solid var(--color-border-secondary); border-radius: 6px; cursor: pointer; padding: 2px;">
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <label style="font-size: 13px; color: var(--color-text-primary);">ขนาด <span id="sizeLabel">200</span>px</label>
+          <input type="range" id="sizeSlider" min="100" max="400" step="10" value="200" style="width: 120px;">
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 16px; flex: 1;">
+        <p style="font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin: 0; text-transform: uppercase; letter-spacing: 0.05em; align-self: flex-start;">ตัวอย่าง QR Code</p>
+        <div id="qr-preview" style="display: flex; align-items: center; justify-content: center; width: 100%; min-height: 220px;">
+          <div style="color: var(--color-text-secondary); text-align: center; font-size: 13px;">
+            <i class="ti ti-qrcode" style="font-size: 48px; display: block; margin-bottom: 8px;" aria-hidden="true"></i>
+            ใส่ข้อมูลเพื่อสร้าง QR Code
+          </div>
+        </div>
+        <div id="qr-status" style="font-size: 12px; color: var(--color-text-secondary); min-height: 16px;"></div>
+      </div>
+
+      <button onclick="downloadQR()" id="dl-btn" style="width: 100%; padding: 12px; font-size: 14px; font-weight: 500; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-text-primary); color: var(--color-background-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0.4;" disabled>
+        <i class="ti ti-download" aria-hidden="true"></i> ดาวน์โหลด PNG
+      </button>
+      <button onclick="downloadSVG()" id="dl-svg-btn" style="width: 100%; padding: 12px; font-size: 14px; font-weight: 500; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0.4;" disabled>
+        <i class="ti ti-file-vector" aria-hidden="true"></i> ดาวน์โหลด SVG
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let currentType = 'url';
+let qrInstance = null;
+let qrData = '';
+let currentSize = 200;
+
+const typeInputs = {
+  url: `<input id="f1" type="url" placeholder="https://example.com" style="width:100%;box-sizing:border-box;margin-bottom:0" oninput="buildAndGenerate()">`,
+  text: `<textarea id="f1" placeholder="ใส่ข้อความที่ต้องการ..." rows="4" style="width:100%;box-sizing:border-box;resize:vertical;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);" oninput="buildAndGenerate()"></textarea>`,
+  email: `<input id="f1" type="email" placeholder="example@email.com" style="width:100%;box-sizing:border-box;margin-bottom:8px" oninput="buildAndGenerate()">
+          <input id="f2" type="text" placeholder="หัวข้ออีเมล (ไม่บังคับ)" style="width:100%;box-sizing:border-box;margin-bottom:8px" oninput="buildAndGenerate()">
+          <textarea id="f3" placeholder="ข้อความ (ไม่บังคับ)" rows="2" style="width:100%;box-sizing:border-box;resize:none;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);" oninput="buildAndGenerate()"></textarea>`,
+  wifi: `<input id="f1" type="text" placeholder="ชื่อ WiFi (SSID)" style="width:100%;box-sizing:border-box;margin-bottom:8px" oninput="buildAndGenerate()">
+         <input id="f2" type="password" placeholder="รหัสผ่าน WiFi" style="width:100%;box-sizing:border-box;margin-bottom:8px" oninput="buildAndGenerate()">
+         <select id="f3" style="width:100%;padding:8px 10px;font-size:14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);" onchange="buildAndGenerate()">
+           <option value="WPA">WPA/WPA2</option>
+           <option value="WEP">WEP</option>
+           <option value="">ไม่มีรหัสผ่าน</option>
+         </select>`,
+  phone: `<input id="f1" type="tel" placeholder="+66812345678" style="width:100%;box-sizing:border-box;margin-bottom:0" oninput="buildAndGenerate()">`,
+  sms: `<input id="f1" type="tel" placeholder="+66812345678" style="width:100%;box-sizing:border-box;margin-bottom:8px" oninput="buildAndGenerate()">
+        <textarea id="f2" placeholder="ข้อความ SMS (ไม่บังคับ)" rows="3" style="width:100%;box-sizing:border-box;resize:none;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 10px;font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);" oninput="buildAndGenerate()"></textarea>`
+};
+
+function setType(type) {
+  currentType = type;
+  ['url','text','email','wifi','phone','sms'].forEach(t => {
+    const btn = document.getElementById('btn-'+t);
+    if(btn) {
+      btn.style.background = t === type ? 'var(--color-text-primary)' : 'transparent';
+      btn.style.color = t === type ? 'var(--color-background-primary)' : 'var(--color-text-primary)';
+    }
+  });
+  document.getElementById('input-area').innerHTML = typeInputs[type] || '';
+  clearQR();
+}
+
+function buildData() {
+  const f1 = document.getElementById('f1');
+  const f2 = document.getElementById('f2');
+  const f3 = document.getElementById('f3');
+  const v1 = f1 ? f1.value.trim() : '';
+  const v2 = f2 ? f2.value.trim() : '';
+  const v3 = f3 ? f3.value.trim() : '';
+  if(!v1 && currentType !== 'text') return '';
+  switch(currentType) {
+    case 'url': return v1;
+    case 'text': return v1;
+    case 'email': {
+      let s = 'mailto:' + v1;
+      const params = [];
+      if(v2) params.push('subject=' + encodeURIComponent(v2));
+      if(v3) params.push('body=' + encodeURIComponent(v3));
+      if(params.length) s += '?' + params.join('&');
+      return s;
+    }
+    case 'wifi': return `WIFI:T:${v3};S:${v1};P:${v2};;`;
+    case 'phone': return 'tel:' + v1;
+    case 'sms': return v2 ? `SMSTO:${v1}:${v2}` : 'sms:' + v1;
+    default: return v1;
+  }
+}
+
+function buildAndGenerate() {
+  const data = buildData();
+  if(!data) { clearQR(); return; }
+  qrData = data;
+  generateQR(data);
+}
+
+function clearQR() {
+  qrData = '';
+  document.getElementById('qr-preview').innerHTML = `<div style="color:var(--color-text-secondary);text-align:center;font-size:13px;"><i class="ti ti-qrcode" style="font-size:48px;display:block;margin-bottom:8px;" aria-hidden="true"></i>ใส่ข้อมูลเพื่อสร้าง QR Code</div>`;
+  document.getElementById('qr-status').textContent = '';
+  document.getElementById('dl-btn').disabled = true;
+  document.getElementById('dl-btn').style.opacity = '0.4';
+  document.getElementById('dl-svg-btn').disabled = true;
+  document.getElementById('dl-svg-btn').style.opacity = '0.4';
+  qrInstance = null;
+}
+
+function generateQR(data) {
+  const fg = document.getElementById('fgColor').value;
+  const bg = document.getElementById('bgColor').value;
+  const size = parseInt(document.getElementById('sizeSlider').value);
+  currentSize = size;
+  const preview = document.getElementById('qr-preview');
+  preview.innerHTML = '<div id="qr-canvas-wrap" style="display:inline-block;"></div>';
+  try {
+    qrInstance = new QRCode(document.getElementById('qr-canvas-wrap'), {
+      text: data,
+      width: size,
+      height: size,
+      colorDark: fg,
+      colorLight: bg,
+      correctLevel: QRCode.CorrectLevel.M
+    });
+    document.getElementById('qr-status').textContent = '✓ สร้างสำเร็จ';
+    document.getElementById('dl-btn').disabled = false;
+    document.getElementById('dl-btn').style.opacity = '1';
+    document.getElementById('dl-svg-btn').disabled = false;
+    document.getElementById('dl-svg-btn').style.opacity = '1';
+  } catch(e) {
+    preview.innerHTML = `<div style="color:var(--color-text-secondary);text-align:center;font-size:13px;">ไม่สามารถสร้าง QR ได้<br><small>${e.message}</small></div>`;
+    document.getElementById('qr-status').textContent = '';
+  }
+}
+
+function downloadQR() {
+  const wrap = document.getElementById('qr-canvas-wrap');
+  if(!wrap) return;
+  const canvas = wrap.querySelector('canvas');
+  if(!canvas) return;
+  const link = document.createElement('a');
+  link.download = 'qrcode.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+function downloadSVG() {
+  const wrap = document.getElementById('qr-canvas-wrap');
+  if(!wrap) return;
+  const canvas = wrap.querySelector('canvas');
+  if(!canvas) return;
+  const size = currentSize;
+  const ctx = canvas.getContext('2d');
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const cw = canvas.width;
+  const ch = canvas.height;
+  const fg = document.getElementById('fgColor').value;
+  const bg = document.getElementById('bgColor').value;
+  const cellW = size / cw;
+  const cellH = size / ch;
+  let rects = `<rect width="${size}" height="${size}" fill="${bg}"/>`;
+  for(let y = 0; y < ch; y++) {
+    for(let x = 0; x < cw; x++) {
+      const idx = (y * cw + x) * 4;
+      const r = imageData.data[idx];
+      if(r < 128) {
+        rects += `<rect x="${(x*cellW).toFixed(2)}" y="${(y*cellH).toFixed(2)}" width="${cellW.toFixed(2)}" height="${cellH.toFixed(2)}" fill="${fg}"/>`;
+      }
+    }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${rects}</svg>`;
+  const blob = new Blob([svg], {type: 'image/svg+xml'});
+  const link = document.createElement('a');
+  link.download = 'qrcode.svg';
+  link.href = URL.createObjectURL(blob);
+  link.click();
+}
+
+document.getElementById('fgColor').addEventListener('input', () => { if(qrData) generateQR(qrData); });
+document.getElementById('bgColor').addEventListener('input', () => { if(qrData) generateQR(qrData); });
+document.getElementById('sizeSlider').addEventListener('input', function() {
+  document.getElementById('sizeLabel').textContent = this.value;
+  if(qrData) generateQR(qrData);
+});
+
+setType('url');
+</script>
